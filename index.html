@@ -470,15 +470,52 @@
     .footer-logo { font-size: .88rem; font-weight: 700; color: var(--white); }
     .footer-copy { font-size: .75rem; color: #444; }
 
-    /* ── Success state ──────────────────────────────── */
-    .success-msg {
+    /* ── Success / Error states ─────────────────────── */
+    .success-msg,
+    .error-msg {
       display: none;
       text-align: center;
       padding: 3rem 2rem;
-      border: 1.5px solid var(--g200);
     }
-    .success-msg h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: .75rem; letter-spacing: -.025em; }
+    .success-msg { border: 1.5px solid var(--g200); }
+    .error-msg   { border: 1.5px solid var(--black); }
+    .success-msg h3,
+    .error-msg h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: .75rem; letter-spacing: -.025em; }
     .success-msg p { font-size: .9rem; color: var(--g600); }
+    .error-msg p   { font-size: .9rem; color: var(--g600); }
+    .error-msg .retry-btn {
+      display: inline-block;
+      margin-top: 1.5rem;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--black);
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+    }
+
+    /* ── Field validation ───────────────────────────── */
+    .fg.has-err input,
+    .fg.has-err textarea { border-color: var(--black); border-width: 2px; }
+    .field-err {
+      display: none;
+      font-size: .7rem;
+      font-weight: 600;
+      color: var(--black);
+      letter-spacing: .04em;
+      padding-top: .2rem;
+    }
+    .fg.has-err .field-err { display: block; }
+
+    /* ── Submit button states ───────────────────────── */
+    button[type="submit"]:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+    }
 
     /* ── Responsive ─────────────────────────────────── */
     @media (max-width: 900px) {
@@ -664,33 +701,53 @@
       </div>
 
       <div class="r d1">
-        <form class="form" id="contactForm">
+        <!--
+          FORMSPREE SETUP:
+          Replace YOUR_FORM_ID below with the ID from your Formspree dashboard.
+          Example: https://formspree.io/f/abcd1234
+          See step-by-step instructions at the bottom of this file.
+        -->
+        <form class="form" id="contactForm" novalidate>
           <div class="form-row2">
             <div class="fg">
               <label for="f-name">Name</label>
-              <input type="text" id="f-name" placeholder="Your name" required />
+              <input type="text" id="f-name" name="name"
+                     placeholder="Your name" autocomplete="name" />
+              <span class="field-err" id="err-name"></span>
             </div>
             <div class="fg">
               <label for="f-email">Email</label>
-              <input type="email" id="f-email" placeholder="your@email.com" required />
+              <input type="email" id="f-email" name="email"
+                     placeholder="your@email.com" autocomplete="email" />
+              <span class="field-err" id="err-email"></span>
             </div>
           </div>
           <div class="fg">
             <label for="f-business">Business / Website Type</label>
-            <input type="text" id="f-business" placeholder="e.g. Restaurant, Portfolio, E-commerce, Agency…" />
+            <input type="text" id="f-business" name="business"
+                   placeholder="e.g. Restaurant, Portfolio, E-commerce, Agency…" />
           </div>
           <div class="fg">
             <label for="f-msg">Your project</label>
-            <textarea id="f-msg" placeholder="Tell us what you need — design ideas, must-have features, deadlines, or anything else." required></textarea>
+            <textarea id="f-msg" name="message"
+                      placeholder="Tell us what you need — design ideas, must-have features, deadlines, or anything else."></textarea>
+            <span class="field-err" id="err-msg"></span>
           </div>
           <div class="form-submit">
-            <button type="submit" class="btn btn-dark btn-lg">Send Message</button>
+            <button type="submit" class="btn btn-dark btn-lg" id="submitBtn">Send Message</button>
             <span class="note">We'll reply within a few hours.</span>
           </div>
         </form>
+
         <div class="success-msg" id="successMsg">
-          <h3>Message received.</h3>
-          <p>We'll be in touch within a few hours. Talk soon.</p>
+          <h3>Message sent.</h3>
+          <p>Thanks, your message has been sent. I'll get back to you soon.</p>
+        </div>
+
+        <div class="error-msg" id="errorMsg">
+          <h3>Something went wrong.</h3>
+          <p id="errorDetail">Your message could not be sent. Please try again.</p>
+          <button class="retry-btn" id="retryBtn">Try again</button>
         </div>
       </div>
 
@@ -737,18 +794,115 @@
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     revEls.forEach(el => observer.observe(el));
 
-    // Contact form
-    document.getElementById('contactForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      this.style.display = 'none';
-      const msg = document.getElementById('successMsg');
-      msg.style.display = 'block';
-      // Optionally animate in
-      msg.style.opacity = 0;
-      requestAnimationFrame(() => {
-        msg.style.transition = 'opacity .5s ease';
-        msg.style.opacity = 1;
+    // ── Contact form — Formspree integration ─────────────────────────────────
+    //
+    // STEP 1: Replace the placeholder below with your real Formspree endpoint.
+    //         It looks like: https://formspree.io/f/abcd1234
+    //         (See the setup instructions below the closing </html> tag.)
+    //
+    const FORMSPREE_URL = 'https://formspree.io/f/meedwnbw';
+
+    const contactForm  = document.getElementById('contactForm');
+    const successMsg   = document.getElementById('successMsg');
+    const errorMsg     = document.getElementById('errorMsg');
+    const errorDetail  = document.getElementById('errorDetail');
+    const submitBtn    = document.getElementById('submitBtn');
+    const retryBtn     = document.getElementById('retryBtn');
+
+    // ── Validation helpers ────────────────────────────
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function setErr(inputId, errId, msg) {
+      const input = document.getElementById(inputId);
+      const span  = document.getElementById(errId);
+      input.closest('.fg').classList.toggle('has-err', !!msg);
+      span.textContent = msg;
+    }
+
+    function clearErrors() {
+      document.querySelectorAll('.fg.has-err').forEach(fg => {
+        fg.classList.remove('has-err');
+        fg.querySelector('.field-err').textContent = '';
       });
+    }
+
+    function validate(name, email, message) {
+      let ok = true;
+      if (!name.trim()) {
+        setErr('f-name', 'err-name', 'Please enter your name.');
+        ok = false;
+      }
+      if (!EMAIL_RE.test(email.trim())) {
+        setErr('f-email', 'err-email', 'Please enter a valid email address.');
+        ok = false;
+      }
+      if (!message.trim()) {
+        setErr('f-msg', 'err-msg', 'Please describe your project.');
+        ok = false;
+      }
+      return ok;
+    }
+
+    // ── Fade helper ───────────────────────────────────
+    function fadeIn(el) {
+      el.style.display = 'block';
+      el.style.opacity = '0';
+      requestAnimationFrame(() => {
+        el.style.transition = 'opacity .45s ease';
+        el.style.opacity    = '1';
+      });
+    }
+
+    function showFormError(msg) {
+      errorDetail.textContent = msg;
+      fadeIn(errorMsg);
+    }
+
+    // ── Retry button ──────────────────────────────────
+    retryBtn.addEventListener('click', () => {
+      errorMsg.style.display = 'none';
+      contactForm.style.display = 'flex';
+    });
+
+    // ── Submit ────────────────────────────────────────
+    contactForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      clearErrors();
+      errorMsg.style.display = 'none';
+
+      const name     = document.getElementById('f-name').value;
+      const email    = document.getElementById('f-email').value;
+      const business = document.getElementById('f-business').value;
+      const message  = document.getElementById('f-msg').value;
+
+      if (!validate(name, email, message)) return;
+
+      submitBtn.disabled    = true;
+      submitBtn.textContent = 'Sending…';
+
+      try {
+        const res  = await fetch(FORMSPREE_URL, {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body:    JSON.stringify({ name, email, business, message }),
+        });
+        const json = await res.json();
+
+        if (res.ok) {
+          contactForm.style.display = 'none';
+          fadeIn(successMsg);
+        } else {
+          // Formspree returns { errors: [{ message: '...' }] } on failure
+          const detail = json?.errors?.map(err => err.message).join(' ') ||
+                         'Submission failed. Please try again.';
+          showFormError(detail);
+        }
+      } catch {
+        showFormError('Network error — please check your connection and try again.');
+      } finally {
+        submitBtn.disabled    = false;
+        submitBtn.textContent = 'Send Message';
+      }
     });
   </script>
 </body>
