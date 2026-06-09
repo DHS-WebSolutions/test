@@ -1,909 +1,375 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DHS Web Solutions — Professional Websites in 2 Days</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <style>
-    /* ── Reset ─────────────────────────────────────── */
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-      --black:    #000000;
-      --white:    #ffffff;
-      --g50:      #fafafa;
-      --g100:     #f4f4f4;
-      --g200:     #e5e5e5;
-      --g400:     #a0a0a0;
-      --g600:     #555555;
-      --g800:     #1a1a1a;
-      --nav-h:    68px;
-      --max-w:    1080px;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--white);
-      color: var(--black);
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-
-    /* ── Utility ────────────────────────────────────── */
-    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 2rem; }
-    .label {
-      display: block;
-      font-size: .68rem;
-      font-weight: 700;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--g400);
-      margin-bottom: 1.25rem;
-    }
-
-    /* ── Buttons ────────────────────────────────────── */
-    .btn {
-      display: inline-block;
-      font-family: inherit;
-      font-size: .875rem;
-      font-weight: 600;
-      letter-spacing: .01em;
-      line-height: 1;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      padding: .75rem 1.5rem;
-      transition: background .18s, color .18s, transform .18s, box-shadow .18s;
-    }
-    .btn-sm  { padding: .6rem 1.25rem; font-size: .8rem; }
-    .btn-lg  { padding: 1.05rem 2.25rem; font-size: 1rem; }
-    .btn-xl  { padding: 1.15rem 2.6rem; font-size: 1rem; }
-
-    .btn-dark {
-      background: var(--black);
-      color: var(--white);
-    }
-    .btn-dark:hover { background: var(--g800); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,0,0,.18); }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--black);
-      border: 1.5px solid var(--black);
-    }
-    .btn-outline:hover { background: var(--black); color: var(--white); }
-
-    .btn-white {
-      background: var(--white);
-      color: var(--black);
-    }
-    .btn-white:hover { background: var(--g200); transform: translateY(-1px); }
-
-    /* ── Nav ────────────────────────────────────────── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 200;
-      height: var(--nav-h);
-      background: rgba(255,255,255,.92);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--g200);
-      transition: box-shadow .25s;
-    }
-    nav.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,.06); }
-    .nav-inner {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 2rem;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .nav-logo {
-      font-size: .95rem;
-      font-weight: 800;
-      letter-spacing: -.025em;
-      color: var(--black);
-      text-decoration: none;
-    }
-    .nav-logo em { font-style: normal; color: var(--g400); font-weight: 500; }
-
-    /* ── Reveal animation ───────────────────────────── */
-    .r {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity .7s ease, transform .7s ease;
-    }
-    .r.on { opacity: 1; transform: none; }
-    .r.d1 { transition-delay: .1s; }
-    .r.d2 { transition-delay: .2s; }
-    .r.d3 { transition-delay: .3s; }
-    .r.d4 { transition-delay: .4s; }
-
-    /* ── Hero ───────────────────────────────────────── */
-    .hero {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: calc(var(--nav-h) + 60px) 2rem 80px;
-      background: var(--white);
-    }
-    .hero-inner { max-width: 860px; width: 100%; }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: .6rem;
-      font-size: .72rem;
-      font-weight: 600;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-      color: var(--g600);
-      margin-bottom: 2.5rem;
-    }
-    .hero-eyebrow::before {
-      content: '';
-      width: 24px; height: 1px;
-      background: var(--g400);
-    }
-
-    .hero h1 {
-      font-size: clamp(3.2rem, 9vw, 7rem);
-      font-weight: 900;
-      letter-spacing: -.045em;
-      line-height: .96;
-      color: var(--black);
-      margin-bottom: 1.75rem;
-    }
-    .hero h1 .muted { color: var(--g400); }
-
-    .hero-sub {
-      font-size: 1.1rem;
-      color: var(--g600);
-      line-height: 1.72;
-      max-width: 460px;
-      margin-bottom: 3rem;
-      font-weight: 400;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1rem;
-    }
-    .hero-note { font-size: .78rem; color: var(--g400); font-weight: 500; }
-
-    /* ── Stats strip ────────────────────────────────── */
-    .stats {
-      border-top: 1px solid var(--g200);
-      border-bottom: 1px solid var(--g200);
-      padding: 3rem 2rem;
-    }
-    .stats-inner {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 2rem;
-    }
-    .stat { text-align: center; }
-    .stat-num {
-      font-size: 2.25rem;
-      font-weight: 900;
-      letter-spacing: -.04em;
-      line-height: 1;
-      color: var(--black);
-      margin-bottom: .35rem;
-    }
-    .stat-label {
-      font-size: .75rem;
-      font-weight: 500;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      color: var(--g400);
-    }
-
-    /* ── Features ───────────────────────────────────── */
-    .features { padding: 110px 2rem; background: var(--white); }
-    .features-head {
-      max-width: var(--max-w);
-      margin: 0 auto 4rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 2rem;
-      flex-wrap: wrap;
-    }
-    .features-head h2 {
-      font-size: clamp(2rem, 4.5vw, 3.25rem);
-      font-weight: 800;
-      letter-spacing: -.035em;
-      line-height: 1.12;
-    }
-    .features-head p {
-      max-width: 300px;
-      font-size: .9rem;
-      color: var(--g600);
-      line-height: 1.7;
-    }
-
-    .features-grid {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1px;
-      background: var(--g200);
-      outline: 1px solid var(--g200);
-    }
-    .fc {
-      background: var(--white);
-      padding: 3rem 2.5rem 2.75rem;
-      transition: background .2s;
-    }
-    .fc:hover { background: var(--g50); }
-
-    .fc-num {
-      font-size: .68rem;
-      font-weight: 700;
-      letter-spacing: .12em;
-      color: var(--g400);
-      margin-bottom: 2.5rem;
-      font-variant-numeric: tabular-nums;
-    }
-    .fc h3 {
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: -.02em;
-      margin-bottom: .7rem;
-    }
-    .fc p {
-      font-size: .875rem;
-      color: var(--g600);
-      line-height: 1.7;
-    }
-
-    /* ── Pricing ────────────────────────────────────── */
-    .pricing { padding: 110px 2rem; background: var(--black); }
-    .pricing .label { color: #666; }
-    .pricing-head { max-width: var(--max-w); margin: 0 auto; }
-    .pricing-head h2 {
-      font-size: clamp(2rem, 4.5vw, 3.25rem);
-      font-weight: 800;
-      letter-spacing: -.035em;
-      color: var(--white);
-      margin-bottom: .75rem;
-    }
-    .pricing-head .sub {
-      font-size: .95rem;
-      color: #666;
-      margin-bottom: 4rem;
-    }
-
-    .pricing-card {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      border: 1px solid #222;
-      padding: 3.5rem;
-      background: #080808;
-    }
-
-    .pricing-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 2rem;
-      flex-wrap: wrap;
-      padding-bottom: 2.5rem;
-      border-bottom: 1px solid #222;
-      margin-bottom: 2.5rem;
-    }
-
-    .pricing-pkg-label {
-      font-size: .68rem;
-      font-weight: 700;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: #555;
-      margin-bottom: .75rem;
-    }
-    .pricing-pkg-name {
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--white);
-      letter-spacing: -.025em;
-      line-height: 1.2;
-      max-width: 300px;
-    }
-
-    .pricing-right { text-align: right; }
-    .price-setup {
-      font-size: 3.5rem;
-      font-weight: 900;
-      letter-spacing: -.05em;
-      color: var(--white);
-      line-height: 1;
-    }
-    .price-setup sup { font-size: 1.5rem; font-weight: 600; vertical-align: top; margin-top: .5rem; }
-    .price-note { font-size: .85rem; color: #555; margin-top: .5rem; }
-    .price-note strong { color: var(--white); }
-
-    .pricing-list {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: .9rem 2.5rem;
-      margin-bottom: 3rem;
-    }
-    .pricing-list li {
-      display: flex;
-      align-items: center;
-      gap: .75rem;
-      font-size: .875rem;
-      color: #888;
-    }
-    .pricing-list li::before {
-      content: '';
-      flex-shrink: 0;
-      width: 18px; height: 1px;
-      background: #444;
-    }
-
-    /* ── Contact ────────────────────────────────────── */
-    .contact { padding: 110px 2rem; background: var(--white); }
-    .contact-inner {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 7rem;
-      align-items: start;
-    }
-
-    .contact-left h2 {
-      font-size: clamp(2rem, 4vw, 2.9rem);
-      font-weight: 800;
-      letter-spacing: -.035em;
-      line-height: 1.15;
-      margin-bottom: 1.25rem;
-    }
-    .contact-left > p {
-      font-size: .92rem;
-      color: var(--g600);
-      line-height: 1.75;
-      margin-bottom: 2.5rem;
-    }
-
-    .contact-meta { display: flex; flex-direction: column; gap: .9rem; }
-    .contact-row {
-      display: flex;
-      align-items: baseline;
-      gap: .6rem;
-      font-size: .85rem;
-    }
-    .contact-row .key {
-      font-weight: 700;
-      color: var(--black);
-      min-width: 100px;
-    }
-    .contact-row .val { color: var(--g600); }
-
-    /* Form */
-    .form { display: flex; flex-direction: column; gap: 1.2rem; }
-    .form-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-
-    .fg { display: flex; flex-direction: column; gap: .4rem; }
-    .fg label {
-      font-size: .68rem;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--g600);
-    }
-    .fg input, .fg textarea, .fg select {
-      width: 100%;
-      padding: .9rem 1rem;
-      border: 1.5px solid var(--g200);
-      background: var(--white);
-      font-family: inherit;
-      font-size: .875rem;
-      color: var(--black);
-      outline: none;
-      border-radius: 0;
-      -webkit-appearance: none;
-      transition: border-color .2s;
-    }
-    .fg input:focus, .fg textarea:focus, .fg select:focus { border-color: var(--black); }
-    .fg input::placeholder, .fg textarea::placeholder { color: var(--g400); }
-    .fg textarea { resize: vertical; min-height: 110px; }
-
-    .form-submit {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .form-submit .note { font-size: .75rem; color: var(--g400); }
-
-    /* ── CTA Banner ─────────────────────────────────── */
-    .cta-banner {
-      background: var(--black);
-      padding: 80px 2rem;
-      text-align: center;
-    }
-    .cta-banner h2 {
-      font-size: clamp(2rem, 5vw, 3.75rem);
-      font-weight: 900;
-      letter-spacing: -.04em;
-      color: var(--white);
-      margin-bottom: 1.25rem;
-    }
-    .cta-banner p {
-      font-size: 1rem;
-      color: #666;
-      margin-bottom: 2.5rem;
-    }
-    .cta-banner .actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
-
-    /* ── Footer ─────────────────────────────────────── */
-    footer {
-      background: var(--black);
-      border-top: 1px solid #1a1a1a;
-      padding: 2.5rem 2rem;
-    }
-    .footer-inner {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-    .footer-logo { font-size: .88rem; font-weight: 700; color: var(--white); }
-    .footer-copy { font-size: .75rem; color: #444; }
-
-    /* ── Success / Error states ─────────────────────── */
-    .success-msg,
-    .error-msg {
-      display: none;
-      text-align: center;
-      padding: 3rem 2rem;
-    }
-    .success-msg { border: 1.5px solid var(--g200); }
-    .error-msg   { border: 1.5px solid var(--black); }
-    .success-msg h3,
-    .error-msg h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: .75rem; letter-spacing: -.025em; }
-    .success-msg p { font-size: .9rem; color: var(--g600); }
-    .error-msg p   { font-size: .9rem; color: var(--g600); }
-    .error-msg .retry-btn {
-      display: inline-block;
-      margin-top: 1.5rem;
-      font-size: .8rem;
-      font-weight: 600;
-      color: var(--black);
-      text-decoration: underline;
-      cursor: pointer;
-      background: none;
-      border: none;
-      font-family: inherit;
-    }
-
-    /* ── Field validation ───────────────────────────── */
-    .fg.has-err input,
-    .fg.has-err textarea { border-color: var(--black); border-width: 2px; }
-    .field-err {
-      display: none;
-      font-size: .7rem;
-      font-weight: 600;
-      color: var(--black);
-      letter-spacing: .04em;
-      padding-top: .2rem;
-    }
-    .fg.has-err .field-err { display: block; }
-
-    /* ── Submit button states ───────────────────────── */
-    button[type="submit"]:disabled {
-      opacity: .45;
-      cursor: not-allowed;
-      transform: none !important;
-      box-shadow: none !important;
-    }
-
-    /* ── Responsive ─────────────────────────────────── */
-    @media (max-width: 900px) {
-      .stats-inner { grid-template-columns: repeat(2, 1fr); }
-      .contact-inner { grid-template-columns: 1fr; gap: 3.5rem; }
-      .pricing-card { padding: 2.5rem 2rem; }
-    }
-
-    @media (max-width: 640px) {
-      .nav-inner { padding: 0 1.25rem; }
-      .hero { padding-left: 1.25rem; padding-right: 1.25rem; }
-      section, .features, .pricing, .contact, .stats { padding-left: 1.25rem; padding-right: 1.25rem; }
-      .features-grid { grid-template-columns: 1fr; }
-      .features-head { flex-direction: column; align-items: flex-start; }
-      .features-head p { max-width: 100%; }
-      .pricing-top { flex-direction: column; gap: 1.75rem; }
-      .pricing-right { text-align: left; }
-      .pricing-list { grid-template-columns: 1fr; }
-      .form-row2 { grid-template-columns: 1fr; }
-      .hero-actions { flex-direction: column; align-items: flex-start; }
-      .btn-xl, .btn-lg { width: 100%; text-align: center; }
-      .stats-inner { grid-template-columns: repeat(2, 1fr); }
-      .cta-banner .actions { flex-direction: column; align-items: center; }
-    }
-
-    @media (max-width: 400px) {
-      .stats-inner { grid-template-columns: 1fr; }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DHS — Veilig en praktisch werken met AI</title>
+    <meta name="description" content="DHS helpt organisaties om medewerkers sneller, slimmer en bewuster met AI te laten werken. Binnenkort actief in Groningen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- ══ NAV ═══════════════════════════════════════════ -->
-  <nav id="nav">
-    <div class="nav-inner">
-      <a href="#" class="nav-logo">DHS <em>Web Solutions</em></a>
-      <a href="#contact" class="btn btn-dark btn-sm">Get Started</a>
-    </div>
-  </nav>
-
-
-  <!-- ══ HERO ══════════════════════════════════════════ -->
-  <section class="hero">
-    <div class="hero-inner">
-      <span class="hero-eyebrow r">Entry-Level Website Package</span>
-      <h1 class="r d1">
-        Your site.<br>
-        <span class="muted">Live in 48 hrs.</span>
-      </h1>
-      <p class="hero-sub r d2">
-        A fully tailored, professional website — designed, built, and launched in just 2 days. Starting from a flat €150 setup fee, then €50/month. No hidden costs.
-      </p>
-      <div class="hero-actions r d3">
-        <a href="#contact" class="btn btn-dark btn-xl">Start Your Project</a>
-        <a href="#pricing" class="btn btn-outline btn-xl">View Pricing</a>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ══ STATS ══════════════════════════════════════════ -->
-  <div class="stats">
-    <div class="stats-inner">
-      <div class="stat r">
-        <div class="stat-num">48h</div>
-        <div class="stat-label">Average launch time</div>
-      </div>
-      <div class="stat r d1">
-        <div class="stat-num">€150</div>
-        <div class="stat-label">One-time setup fee</div>
-      </div>
-      <div class="stat r d2">
-        <div class="stat-num">€50</div>
-        <div class="stat-label">Per month, all in</div>
-      </div>
-      <div class="stat r d3">
-        <div class="stat-num">24/7</div>
-        <div class="stat-label">Dedicated support</div>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- ══ FEATURES ═══════════════════════════════════════ -->
-  <section class="features" id="features">
-    <div class="features-head">
-      <div class="r">
-        <span class="label">Why DHS</span>
-        <h2>Everything included.<br>Nothing held back.</h2>
-      </div>
-      <p class="r d1">A professional online presence shouldn't cost a fortune or take weeks to build. We made it simple.</p>
-    </div>
-
-    <div class="features-grid r d2">
-      <div class="fc">
-        <p class="fc-num">01 — Pricing</p>
-        <h3>Unbeatable Cost</h3>
-        <p>Just €150 to get started — then €50/month, full stop. No agency markups, no surprise invoices, no lock-in. Cancel anytime.</p>
-      </div>
-      <div class="fc">
-        <p class="fc-num">02 — Speed</p>
-        <h3>2-Day Launch</h3>
-        <p>We turn around fast without cutting corners. From your first message to a live, published website in under 48 hours — guaranteed.</p>
-      </div>
-      <div class="fc">
-        <p class="fc-num">03 — Customization</p>
-        <h3>All Options Available</h3>
-        <p>Fully responsive, mobile-optimized, and built around your brand. Every layout, section, and feature is tailored to exactly what you need.</p>
-      </div>
-      <div class="fc">
-        <p class="fc-num">04 — Support</p>
-        <h3>24/7 Dedicated Support</h3>
-        <p>A real person, always reachable. Whether you have a quick question or need an urgent change — we respond fast, around the clock.</p>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ══ PRICING ════════════════════════════════════════ -->
-  <section class="pricing" id="pricing">
-    <div class="pricing-head r">
-      <span class="label">Transparent Pricing</span>
-      <h2>One package. No surprises.</h2>
-      <p class="sub">Pay once to build it. Pay monthly to keep it live. That's the whole model.</p>
-    </div>
-
-    <div class="pricing-card r d1">
-      <div class="pricing-top">
-        <div>
-          <p class="pricing-pkg-label">Entry-Level Package</p>
-          <p class="pricing-pkg-name">Everything you need to launch a professional online presence — fast.</p>
+    <!-- =====================================================
+         NAVIGATIE
+         ===================================================== -->
+    <nav class="nav" id="nav">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">DHS</a>
+            <ul class="nav-links">
+                <li><a href="#over">Over DHS</a></li>
+                <li><a href="#diensten">Wat we doen</a></li>
+                <li><a href="#voor-wie">Voor wie</a></li>
+                <li><a href="#contact" class="nav-cta">Contact</a></li>
+            </ul>
+            <button class="nav-hamburger" id="hamburger" aria-label="Menu openen" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
-        <div class="pricing-right">
-          <div class="price-setup"><sup>€</sup>150</div>
-          <div class="price-note">one-time setup &nbsp;+&nbsp; <strong>€50 / month</strong></div>
-        </div>
-      </div>
+    </nav>
 
-      <ul class="pricing-list">
-        <li>Custom, responsive design</li>
-        <li>Mobile-first layout</li>
-        <li>2-day delivery, guaranteed</li>
-        <li>Hosting & maintenance</li>
-        <li>All features available</li>
-        <li>Tailored to your brand</li>
-        <li>24/7 customer support</li>
-        <li>Unlimited revisions (first 30 days)</li>
-        <li>SEO-ready structure</li>
-        <li>Contact forms included</li>
-      </ul>
-
-      <a href="#contact" class="btn btn-white btn-lg">Get Started &mdash; €150 Setup</a>
+    <!-- Mobiel menu -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <ul>
+            <li><a href="#over" class="mobile-link">Over DHS</a></li>
+            <li><a href="#diensten" class="mobile-link">Wat we doen</a></li>
+            <li><a href="#voor-wie" class="mobile-link">Voor wie</a></li>
+            <li><a href="#contact" class="mobile-link">Contact</a></li>
+        </ul>
     </div>
-  </section>
 
+    <main>
 
-  <!-- ══ CONTACT ════════════════════════════════════════ -->
-  <section class="contact" id="contact">
-    <div class="contact-inner">
-
-      <div class="contact-left r">
-        <span class="label">Contact</span>
-        <h2>Ready to go live?</h2>
-        <p>Tell us about your project and we'll follow up within a few hours with a plan. No commitment, no pressure — just a conversation.</p>
-        <div class="contact-meta">
-          <div class="contact-row">
-            <span class="key">Response time</span>
-            <span class="val">Under 4 hours</span>
-          </div>
-          <div class="contact-row">
-            <span class="key">Launch time</span>
-            <span class="val">48 hours from kickoff</span>
-          </div>
-          <div class="contact-row">
-            <span class="key">Support</span>
-            <span class="val">24/7, dedicated</span>
-          </div>
-          <div class="contact-row">
-            <span class="key">Price</span>
-            <span class="val">€150 setup + €50/mo</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="r d1">
-        <!--
-          FORMSPREE SETUP:
-          Replace YOUR_FORM_ID below with the ID from your Formspree dashboard.
-          Example: https://formspree.io/f/abcd1234
-          See step-by-step instructions at the bottom of this file.
-        -->
-        <form class="form" id="contactForm" novalidate>
-          <div class="form-row2">
-            <div class="fg">
-              <label for="f-name">Name</label>
-              <input type="text" id="f-name" name="name"
-                     placeholder="Your name" autocomplete="name" />
-              <span class="field-err" id="err-name"></span>
+        <!-- =====================================================
+             1. HERO SECTION
+             ===================================================== -->
+        <section class="hero" id="home">
+            <!-- Achtergrond: grid-patroon + glow-effecten via CSS -->
+            <div class="hero-bg" aria-hidden="true">
+                <div class="hero-grid"></div>
+                <div class="hero-glow hero-glow-1"></div>
+                <div class="hero-glow hero-glow-2"></div>
             </div>
-            <div class="fg">
-              <label for="f-email">Email</label>
-              <input type="email" id="f-email" name="email"
-                     placeholder="your@email.com" autocomplete="email" />
-              <span class="field-err" id="err-email"></span>
+
+            <div class="container hero-content">
+                <!-- Status-badge -->
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    <span>Binnenkort actief in Groningen</span>
+                </div>
+
+                <h1 class="hero-headline">
+                    Veilig en praktisch<br>werken met AI.
+                </h1>
+
+                <p class="hero-sub">
+                    DHS helpt organisaties om medewerkers sneller,
+                    slimmer en bewuster met AI te laten werken.
+                </p>
+
+                <a href="#contact" class="btn btn-primary">Neem contact op</a>
             </div>
-          </div>
-          <div class="fg">
-            <label for="f-business">Business / Website Type</label>
-            <input type="text" id="f-business" name="business"
-                   placeholder="e.g. Restaurant, Portfolio, E-commerce, Agency…" />
-          </div>
-          <div class="fg">
-            <label for="f-msg">Your project</label>
-            <textarea id="f-msg" name="message"
-                      placeholder="Tell us what you need — design ideas, must-have features, deadlines, or anything else."></textarea>
-            <span class="field-err" id="err-msg"></span>
-          </div>
-          <div class="form-submit">
-            <button type="submit" class="btn btn-dark btn-lg" id="submitBtn">Send Message</button>
-            <span class="note">We'll reply within a few hours.</span>
-          </div>
-        </form>
+        </section>
 
-        <div class="success-msg" id="successMsg">
-          <h3>Message sent.</h3>
-          <p>Thanks, your message has been sent. I'll get back to you soon.</p>
+        <!-- =====================================================
+             2. OVER DHS
+             ===================================================== -->
+        <section class="section" id="over">
+            <div class="container">
+                <div class="section-label">Over DHS</div>
+
+                <div class="over-grid">
+                    <div class="over-text" data-animate>
+                        <h2 class="section-title">
+                            AI op de werkvloer,<br>zonder de risico's.
+                        </h2>
+                        <p class="body-text">
+                            AI wordt steeds vaker gebruikt op de werkvloer, vaak zonder duidelijke
+                            richtlijnen. DHS ontwikkelt praktische trainingen en programma's waarmee
+                            teams leren hoe zij AI effectief kunnen inzetten, zonder controle, veiligheid
+                            of privacy uit het oog te verliezen.
+                        </p>
+                    </div>
+
+                    <div class="over-stats" data-animate>
+                        <div class="stat-item">
+                            <span class="stat-number">3</span>
+                            <span class="stat-label">Kernprogramma's in ontwikkeling</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-number">MKB</span>
+                            <span class="stat-label">Focus op lokale bedrijven</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-number">GRN</span>
+                            <span class="stat-label">Gevestigd in Groningen</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             3. WAT WE DOEN
+             ===================================================== -->
+        <section class="section section-alt" id="diensten">
+            <div class="container">
+                <div class="section-label">Wat we doen</div>
+                <h2 class="section-title centered" data-animate>
+                    Praktische aanpak,<br>concrete resultaten.
+                </h2>
+
+                <div class="cards-grid">
+
+                    <!-- Card 1: Training -->
+                    <div class="card" data-animate>
+                        <div class="card-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="1.6"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">AI-training voor medewerkers</h3>
+                        <p class="card-text">
+                            Praktische sessies waarin teams leren hoe zij tools zoals ChatGPT
+                            verantwoord gebruiken in hun dagelijkse werk.
+                        </p>
+                    </div>
+
+                    <!-- Card 2: Veiligheid -->
+                    <div class="card" data-animate>
+                        <div class="card-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="1.6"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Veilig gebruik van AI</h3>
+                        <p class="card-text">
+                            Aandacht voor privacy, bedrijfsinformatie, controle van output
+                            en duidelijke interne richtlijnen.
+                        </p>
+                    </div>
+
+                    <!-- Card 3: Productiviteit -->
+                    <div class="card" data-animate>
+                        <div class="card-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="1.6"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Productiever werken</h3>
+                        <p class="card-text">
+                            Concrete toepassingen voor e-mails, samenvattingen, klantcommunicatie,
+                            marketing, administratie en interne processen.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             4. VOOR WIE
+             ===================================================== -->
+        <section class="section" id="voor-wie">
+            <div class="container">
+                <div class="section-label">Voor wie</div>
+
+                <div class="voor-wie-grid">
+                    <div data-animate>
+                        <h2 class="section-title">
+                            Gebouwd voor<br>lokale organisaties.
+                        </h2>
+                        <p class="body-text">
+                            DHS richt zich op lokale bedrijven, teams en organisaties die met AI
+                            willen starten, maar behoefte hebben aan structuur, duidelijkheid
+                            en praktische begeleiding.
+                        </p>
+                        <div class="tags" role="list" aria-label="Doelgroepen">
+                            <span class="tag" role="listitem">MKB</span>
+                            <span class="tag" role="listitem">Zakelijke dienstverlening</span>
+                            <span class="tag" role="listitem">Recruitment</span>
+                            <span class="tag" role="listitem">Marketing</span>
+                            <span class="tag" role="listitem">Administratie</span>
+                            <span class="tag" role="listitem">Projectteams</span>
+                        </div>
+                    </div>
+
+                    <!-- Abstracte visuele dot-grid (gegenereerd via JS) -->
+                    <div class="voor-wie-visual" aria-hidden="true">
+                        <div class="dot-grid" id="dotGrid"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             5. COMING SOON / PILOT
+             ===================================================== -->
+        <section class="section pilot-section" id="pilot">
+            <div class="pilot-bg" aria-hidden="true">
+                <div class="pilot-glow"></div>
+                <div class="pilot-grid"></div>
+            </div>
+
+            <div class="container pilot-content">
+                <div class="section-label accent-light">In ontwikkeling</div>
+                <h2 class="section-title centered text-light" data-animate>
+                    Wij bouwen momenteel aan<br>onze eerste AI-programma's.
+                </h2>
+                <p class="body-text centered text-light" data-animate>
+                    DHS zoekt geselecteerde organisaties in Groningen en omgeving die willen
+                    ontdekken hoe AI op een veilige en concrete manier waarde kan toevoegen
+                    aan hun team.
+                </p>
+                <a href="#contact" class="btn btn-outline" data-animate>Plan een kennismaking</a>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             6. CONTACT
+             ===================================================== -->
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="section-label">Contact</div>
+
+                <div class="contact-grid">
+                    <!-- Linker kolom: info -->
+                    <div class="contact-info" data-animate>
+                        <h2 class="section-title">Laten we<br>kennismaken.</h2>
+                        <p class="body-text">
+                            Heb je een vraag of wil je meer weten over onze aanpak?
+                            Vul het formulier in en we nemen zo snel mogelijk contact
+                            met je op.
+                        </p>
+                        <div class="contact-detail">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="1.6"
+                                 stroke-linecap="round" stroke-linejoin="round"
+                                 aria-hidden="true">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            <span>Groningen, Nederland</span>
+                        </div>
+                    </div>
+
+                    <!-- Rechter kolom: formulier -->
+                    <div class="contact-form-wrapper" data-animate>
+
+                        <!--
+                        ================================================================
+                        FORMULIER KOPPELING — KIES ÉÉN VAN DE DRIE OPTIES
+
+                        OPTIE 1 — Formspree (aanbevolen, gratis tot 50 msg/maand):
+                          1. Ga naar https://formspree.io en maak een account aan.
+                          2. Maak een nieuw formulier aan voor jouw e-mail.
+                          3. Voeg toe aan <form>:
+                               action="https://formspree.io/f/JOUW_FORM_ID"
+                               method="POST"
+                          4. Verwijder de submit-handler in script.js (zie aanwijzing daar).
+
+                        OPTIE 2 — Netlify Forms (als je op Netlify host):
+                          1. Voeg toe aan <form>: data-netlify="true"
+                          2. Voeg toe in <form>:
+                             <input type="hidden" name="form-name" value="contact">
+                          3. Stel in Netlify dashboard > Forms > Notifications
+                             het doorstuuradres in: daleboudt.thomas@gmail.com
+
+                        OPTIE 3 — EmailJS (stuurt direct vanuit browser):
+                          Zie de aanwijzingen in script.js.
+                        ================================================================
+                        -->
+                        <form class="contact-form" id="contactForm"
+                              action="#" method="POST"
+                              novalidate>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="naam">Naam</label>
+                                    <input type="text" id="naam" name="naam"
+                                           placeholder="Je naam" required autocomplete="name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="bedrijf">Bedrijf</label>
+                                    <input type="text" id="bedrijf" name="bedrijf"
+                                           placeholder="Bedrijfsnaam" autocomplete="organization">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">E-mail</label>
+                                <input type="email" id="email" name="email"
+                                       placeholder="jouw@emailadres.nl" required autocomplete="email">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="bericht">Bericht</label>
+                                <textarea id="bericht" name="bericht" rows="5"
+                                          placeholder="Vertel ons over je organisatie en wat je zoekt..."
+                                          required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+                                Verstuur bericht
+                            </button>
+
+                            <!-- Foutmelding -->
+                            <div class="form-message form-error" id="formError" role="alert" aria-live="polite">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="2"
+                                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <line x1="12" y1="8" x2="12" y2="12"/>
+                                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                                </svg>
+                                Vul alle verplichte velden in.
+                            </div>
+
+                            <!-- Succesmelding -->
+                            <div class="form-message form-success" id="formSuccess" role="status" aria-live="polite">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="2"
+                                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                    <polyline points="22 4 12 14.01 9 11.01"/>
+                                </svg>
+                                Bedankt. We nemen spoedig contact met je op.
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span class="footer-logo">DHS</span>
+            <p class="footer-tagline">Veilig en praktisch werken met AI.</p>
+            <p class="footer-copy">&copy; 2025 DHS. Alle rechten voorbehouden.</p>
         </div>
+    </footer>
 
-        <div class="error-msg" id="errorMsg">
-          <h3>Something went wrong.</h3>
-          <p id="errorDetail">Your message could not be sent. Please try again.</p>
-          <button class="retry-btn" id="retryBtn">Try again</button>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- ══ CTA BANNER ═════════════════════════════════════ -->
-  <div class="cta-banner">
-    <h2 class="r">Launch this week.</h2>
-    <p class="r d1">€150 setup. €50/month. Live in 48 hours. What are you waiting for?</p>
-    <div class="actions r d2">
-      <a href="#contact" class="btn btn-white btn-xl">Start Now</a>
-      <a href="#features" class="btn btn-outline btn-xl" style="color:#666;border-color:#333;">Learn More</a>
-    </div>
-  </div>
-
-
-  <!-- ══ FOOTER ═════════════════════════════════════════ -->
-  <footer>
-    <div class="footer-inner">
-      <span class="footer-logo">DHS Web Solutions</span>
-      <span class="footer-copy">&copy; 2026 DHS Web Solutions. All rights reserved.</span>
-    </div>
-  </footer>
-
-
-  <script>
-    // Nav shadow on scroll
-    const nav = document.getElementById('nav');
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 20);
-    }, { passive: true });
-
-    // Scroll reveal
-    const revEls = document.querySelectorAll('.r');
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('on');
-          observer.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    revEls.forEach(el => observer.observe(el));
-
-    // ── Contact form — Formspree integration ─────────────────────────────────
-    //
-    // STEP 1: Replace the placeholder below with your real Formspree endpoint.
-    //         It looks like: https://formspree.io/f/abcd1234
-    //         (See the setup instructions below the closing </html> tag.)
-    //
-    const FORMSPREE_URL = 'https://formspree.io/f/meedwnbw';
-
-    const contactForm  = document.getElementById('contactForm');
-    const successMsg   = document.getElementById('successMsg');
-    const errorMsg     = document.getElementById('errorMsg');
-    const errorDetail  = document.getElementById('errorDetail');
-    const submitBtn    = document.getElementById('submitBtn');
-    const retryBtn     = document.getElementById('retryBtn');
-
-    // ── Validation helpers ────────────────────────────
-    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    function setErr(inputId, errId, msg) {
-      const input = document.getElementById(inputId);
-      const span  = document.getElementById(errId);
-      input.closest('.fg').classList.toggle('has-err', !!msg);
-      span.textContent = msg;
-    }
-
-    function clearErrors() {
-      document.querySelectorAll('.fg.has-err').forEach(fg => {
-        fg.classList.remove('has-err');
-        fg.querySelector('.field-err').textContent = '';
-      });
-    }
-
-    function validate(name, email, message) {
-      let ok = true;
-      if (!name.trim()) {
-        setErr('f-name', 'err-name', 'Please enter your name.');
-        ok = false;
-      }
-      if (!EMAIL_RE.test(email.trim())) {
-        setErr('f-email', 'err-email', 'Please enter a valid email address.');
-        ok = false;
-      }
-      if (!message.trim()) {
-        setErr('f-msg', 'err-msg', 'Please describe your project.');
-        ok = false;
-      }
-      return ok;
-    }
-
-    // ── Fade helper ───────────────────────────────────
-    function fadeIn(el) {
-      el.style.display = 'block';
-      el.style.opacity = '0';
-      requestAnimationFrame(() => {
-        el.style.transition = 'opacity .45s ease';
-        el.style.opacity    = '1';
-      });
-    }
-
-    function showFormError(msg) {
-      errorDetail.textContent = msg;
-      fadeIn(errorMsg);
-    }
-
-    // ── Retry button ──────────────────────────────────
-    retryBtn.addEventListener('click', () => {
-      errorMsg.style.display = 'none';
-      contactForm.style.display = 'flex';
-    });
-
-    // ── Submit ────────────────────────────────────────
-    contactForm.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      clearErrors();
-      errorMsg.style.display = 'none';
-
-      const name     = document.getElementById('f-name').value;
-      const email    = document.getElementById('f-email').value;
-      const business = document.getElementById('f-business').value;
-      const message  = document.getElementById('f-msg').value;
-
-      if (!validate(name, email, message)) return;
-
-      submitBtn.disabled    = true;
-      submitBtn.textContent = 'Sending…';
-
-      try {
-        const res  = await fetch(FORMSPREE_URL, {
-          method:  'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body:    JSON.stringify({ name, email, business, message }),
-        });
-        const json = await res.json();
-
-        if (res.ok) {
-          contactForm.style.display = 'none';
-          fadeIn(successMsg);
-        } else {
-          // Formspree returns { errors: [{ message: '...' }] } on failure
-          const detail = json?.errors?.map(err => err.message).join(' ') ||
-                         'Submission failed. Please try again.';
-          showFormError(detail);
-        }
-      } catch {
-        showFormError('Network error — please check your connection and try again.');
-      } finally {
-        submitBtn.disabled    = false;
-        submitBtn.textContent = 'Send Message';
-      }
-    });
-  </script>
+    <script src="script.js"></script>
 </body>
 </html>
